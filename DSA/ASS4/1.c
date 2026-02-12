@@ -25,7 +25,9 @@ void push(Node **top, int val) {
 }
 
 int pop(Node **top) {
-    if (*top == NULL) return -1;
+    if (*top == NULL)
+        return -1;
+
     Node *temp = *top;
     int val = temp->data;
     *top = (*top)->next;
@@ -35,14 +37,16 @@ int pop(Node **top) {
 
 // ---------- PRIME CHECK ----------
 int isPrime(int x) {
-    if (x < 2) return 0;
-    for (int i=2; i*i <= x; i++) {
-        if (x % i == 0) return 0;
+    if (x < 2)
+        return 0;
+
+    for (int i = 2; i * i <= x; i++) {
+        if (x % i == 0)
+            return 0;
     }
     return 1;
 }
 
-// ---------- MAIN FUNCTION ----------
 int main() {
     int n;
     printf("Enter an integer: ");
@@ -50,18 +54,17 @@ int main() {
 
     Node *stack = NULL;
 
-    // Find prime divisors
-    for (int i=2; i<=n; i++) {
+    // Push all prime divisors
+    for (int i = 2; i <= n; i++) {
         if (n % i == 0 && isPrime(i)) {
-            push(&stack, i);  // push prime divisor
+            push(&stack, i);
         }
     }
 
-    // Transfer to another stack to print ascending
+    // Transfer to stack2 to reverse order
     Node *stack2 = NULL;
     while (!isEmpty(stack)) {
-        int val = pop(&stack);
-        push(&stack2, val);
+        push(&stack2, pop(&stack));
     }
 
     printf("Prime divisors in ascending order: ");
