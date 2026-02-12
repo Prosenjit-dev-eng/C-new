@@ -14,10 +14,10 @@ void heapify(int arr[], int n, int i) {
     int left = 2 * i + 1;    // left child index
     int right = 2 * i + 2;   // right child index
 
-    if (left < n && arr[left] > arr[largest])
+    if (left < n && arr[left] < arr[largest])
         largest = left;
 
-    if (right < n && arr[right] > arr[largest])
+    if (right < n && arr[right] < arr[largest])
         largest = right;
 
     // If largest is not root
